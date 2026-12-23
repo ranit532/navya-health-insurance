@@ -9,3 +9,11 @@ in force on the date of loss, flags missing documents and drafts a triage note f
 **It never approves, denies or prices a claim. A human adjuster decides.**
 
 Status: Phase 0 (foundations) in progress. More setup and run instructions will follow as each phase lands.
+
+## Docs
+
+- [Specification](docs/PROMPT.md)
+- [Threat model](docs/threat-model.md)
+- [Architecture decisions](docs/adr/README.md)
+- [Verification log](docs/verification.md) (resource types, model IDs, account blockers)
+- [Actions outside Terraform](docs/outside-terraform.md)
