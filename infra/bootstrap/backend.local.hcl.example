@@ -1,0 +1,7 @@
+# Copy to backend.local.hcl (git-ignored) after the first apply. Fake values below.
+bucket       = "insurance-genai-tfstate-123456789012-ap-south-1"
+key          = "bootstrap/terraform.tfstate"
+region       = "ap-south-1"
+encrypt      = true
+use_lockfile = true
+kms_key_id   = "alias/insurance-genai-dev-tfstate"

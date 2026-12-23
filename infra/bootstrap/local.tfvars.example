@@ -1,0 +1,5 @@
+# Copy to local.tfvars (git-ignored) and fill in. Fake values below.
+aws_account_id = "123456789012"
+github_owner   = "your-github-user"
+# region       = "ap-south-1"
+# env          = "dev"
