@@ -32,8 +32,11 @@ jobs:
       - run: uv sync --frozen --all-groups
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy .claude/hooks/guard.py docs/diagrams data
+      - run: uv run mypy .claude/hooks/guard.py docs/diagrams data app evals
+      - run: uv run python -m data.generator --seed 42 --out data/output
       - run: uv run pytest -q
+      - name: eval smoke gate (MOCK)
+        run: uv run python -m evals.run_evals --smoke --gate --out /tmp/evals
 
   repo:
     name: repo hygiene (gitignore, shellcheck, gitleaks)

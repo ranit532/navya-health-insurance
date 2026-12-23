@@ -1,0 +1,11 @@
+# promptfoo: black-box checks of the pipeline (MOCK in-process). LIVE uses the same tests against
+# the deployed API in Phase 5. Tests are generated: uv run python -m evals.promptfoo.make_tests
+description: Claim copilot - coverage Q&A smoke
+prompts:
+  - "{{question}}"
+providers:
+  - id: "file://provider.py"
+    label: pipeline-mock
+    config:
+      pythonExecutable: ../../.venv/bin/python
+tests: file://tests.yaml

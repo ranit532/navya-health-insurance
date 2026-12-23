@@ -5,7 +5,7 @@ STACKS := $(wildcard infra/bootstrap infra/persistent infra/runtime)
 TFLINT_IMAGE := ghcr.io/terraform-linters/tflint@sha256:65b9944a9274c4989492c1d79998c2801664bf8a55fddb4bd3a9e6d73a006ddc
 SHELL_SCRIPTS := $(shell find scripts .githooks tests -type f \( -name '*.sh' -o -path '.githooks/*' \) 2>/dev/null)
 
-.PHONY: help hooks data test lint py-lint sh-lint tf-fmt tf-validate tf-test tflint checkov trivy gitleaks gitleaks-history diagrams
+.PHONY: help hooks data api web mock evals evals-smoke promptfoo test lint py-lint sh-lint tf-fmt tf-validate tf-test tflint checkov trivy gitleaks gitleaks-history diagrams
 
 help: ## list targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -15,6 +15,25 @@ hooks: ## enable the repo git hooks for this clone
 
 data: ## generate the synthetic dataset into data/output (seed 42)
 	uv run python -m data.generator --seed 42 --out data/output
+
+api: ## run the API locally in MOCK mode on :8000 (no AWS)
+	RUN_MODE=MOCK uv run uvicorn app.main:app --port 8000 --reload
+
+web: ## run the React dev server on :5173
+	cd frontend && npm run dev
+
+mock: ## run everything locally with Docker Compose (MOCK, no AWS cost)
+	docker compose up --build
+
+evals-smoke: ## small eval set with the target gate (used in CI)
+	uv run python -m evals.run_evals --smoke --gate
+
+evals: ## full eval set (300 golden, 100 extraction, 100 red-team, 100 triage)
+	uv run python -m evals.run_evals
+
+promptfoo: ## promptfoo black-box smoke (needs Node)
+	uv run python -m evals.promptfoo.make_tests
+	cd evals/promptfoo && PROMPTFOO_DISABLE_TELEMETRY=1 npx -y promptfoo@0.128.0 eval -c promptfooconfig.yaml --no-cache --no-share
 
 test: ## python tests (guard hook, generators) + gitignore test + terraform tests
 	uv run pytest -q
@@ -26,7 +45,7 @@ lint: py-lint sh-lint tf-fmt tf-validate tflint checkov trivy gitleaks ## every 
 py-lint: ## ruff + mypy
 	uv run ruff check .
 	uv run ruff format --check .
-	uv run mypy .claude/hooks/guard.py docs/diagrams data
+	uv run mypy .claude/hooks/guard.py docs/diagrams data app evals
 
 sh-lint: ## shellcheck all scripts and hooks
 	shellcheck $(SHELL_SCRIPTS)
