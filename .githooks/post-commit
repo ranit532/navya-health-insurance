@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Automatic sync: push the current branch to origin after every commit.
+# Never pushes main. A failed push only warns; the commit is kept locally.
+set -uo pipefail
+branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)"
+if [ -z "$branch" ]; then
+  echo "[post-commit] detached HEAD: not pushing."; exit 0
+fi
+if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+  echo "[post-commit] on $branch: not pushing (main changes only through pull requests)."; exit 0
+fi
+if [ "${SKIP_AUTO_PUSH:-0}" = "1" ]; then
+  echo "[post-commit] SKIP_AUTO_PUSH=1: not pushing."; exit 0
+fi
+if ! git push --quiet -u origin "$branch" 2>/tmp/post-commit-push.$$; then
+  echo ""
+  echo "  WARNING: automatic push of '$branch' to origin FAILED. Your commit is safe locally."
+  sed 's/^/    /' /tmp/post-commit-push.$$
+  echo "  Fix the cause, then run: git push -u origin $branch"
+  echo ""
+else
+  echo "[post-commit] pushed $branch to origin."
+fi
+rm -f /tmp/post-commit-push.$$
+exit 0
