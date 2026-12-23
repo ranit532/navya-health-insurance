@@ -32,7 +32,7 @@ jobs:
       - run: uv sync --frozen --all-groups
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy .claude/hooks/guard.py docs/diagrams
+      - run: uv run mypy .claude/hooks/guard.py docs/diagrams data
       - run: uv run pytest -q
 
   repo:
