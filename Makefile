@@ -42,7 +42,7 @@ tflint: ## tflint (container pinned by digest)
 	@for s in $(STACKS); do echo "tflint $$s"; docker run --rm -e TFLINT_PLUGIN_DIR=/plugins -v $$HOME/.tflint.d:/plugins -v $(CURDIR):/data -w /data/$$s $(TFLINT_IMAGE) --config /data/.tflint.hcl --init >/dev/null && docker run --rm -e TFLINT_PLUGIN_DIR=/plugins -v $$HOME/.tflint.d:/plugins -v $(CURDIR):/data -w /data/$$s $(TFLINT_IMAGE) --config /data/.tflint.hcl --format compact || exit 1; done
 
 checkov: ## checkov on infra
-	checkov -d infra --framework terraform --quiet --compact
+	uvx --python 3.12 checkov==3.4.15 -d infra --framework terraform --quiet --compact
 
 trivy: ## trivy misconfiguration scan
 	trivy config --exit-code 1 --severity HIGH,CRITICAL infra
