@@ -1,0 +1,75 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+.aws/
+credentials
+credentials.*
+*accessKeys*.csv
+*credentials*.csv
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets/
+*.secret
+
+# Terraform (keep .terraform.lock.hcl in git)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+*.tfplan
+tfplan*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+backend.local.hcl
+.terraformrc
+terraform.rc
+
+# Personal, uploaded and generated data
+data/private/
+data/raw/
+data/output/
+uploads/
+*.sqlite
+*.db
+*.dump
+
+# Logs, traces and test output
+*.log
+logs/
+traces/
+playwright-report/
+test-results/
+coverage/
+.coverage
+htmlcov/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node and front end
+node_modules/
+dist/
+.vite/
+
+# Local tools and OS
+.claude/settings.local.json
+CLAUDE.local.md
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
