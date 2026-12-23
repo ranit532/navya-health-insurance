@@ -32,6 +32,8 @@ Mock output must never look like a real result.
 - `infra/bootstrap` state bucket, GitHub OIDC; `infra/persistent` always on; `infra/runtime` created by start.sh, destroyed by stop.sh; `infra/modules/*`
 - `scripts/` start, stop, status, extend, deploy-app, seed-data, create-demo-users, teardown-all
 - `data/generator/` seeded synthetic data; `prompts/<name>/vN.yaml` versioned prompts
+- `app/` FastAPI + pipeline stages (ports/adapters: MOCK local, AWS Bedrock); `evals/` harness, promptfoo, Ragas
+- `frontend/` React 19 + Vite + Tailwind 4; token in memory only; e2e in `frontend/e2e/` (page reload signs out)
 - `docs/` threat model, ADRs (`docs/adr/`), verification log, cost, outside-terraform list, diagrams (`docs/diagrams/`)
 - `.githooks/` pre-commit (gitleaks, terraform fmt, ruff), post-commit auto-push (never main), pre-push
 - `.claude/hooks/guard.py` PreToolUse guard (tests in `.claude/hooks/tests/`)
@@ -43,6 +45,9 @@ uv run pytest -q                     # tests incl. guard hook
 bash tests/repo/test_gitignore.sh    # proves secrets/state/plans are ignored
 make lint                            # ruff, mypy, shellcheck, terraform fmt/validate, tflint, checkov, gitleaks
 make diagrams                        # regenerate docs/diagrams/*.png|svg
+make dev                             # MOCK API :8000 + React :5173 (no AWS); `make mock` = docker compose
+make evals-smoke                     # eval gate against evals/targets.yaml
+make web-test                        # frontend lint, typecheck, vitest, build, Playwright
 git config core.hooksPath .githooks  # enable repo hooks (once per clone)
 ```
 Terraform is 1.17.3 (`.terraform-version`). On this machine call `/opt/homebrew/bin/terraform` (tfenv);
