@@ -2,6 +2,9 @@
 # Access-log bucket (S3 server access logs need SSE-S3 on the target)
 ############################################
 resource "aws_s3_bucket" "logs" {
+  #checkov:skip=CKV_AWS_145:S3 server access logging only delivers to targets encrypted with SSE-S3, not SSE-KMS.
+  #checkov:skip=CKV_AWS_144:Dev, synthetic data; the account SCP also blocks other regions. Revisit before real data.
+  #checkov:skip=CKV2_AWS_62:Log bucket; nothing consumes object events.
   bucket = local.logs_bucket
 
   lifecycle {
@@ -100,6 +103,8 @@ data "aws_iam_policy_document" "logs" {
 # Terraform state bucket (all stacks; S3 native locking via use_lockfile)
 ############################################
 resource "aws_s3_bucket" "state" {
+  #checkov:skip=CKV_AWS_144:Dev; versioning plus prevent_destroy protect state. The account SCP blocks other regions. Revisit for prod.
+  #checkov:skip=CKV2_AWS_62:State bucket; nothing consumes object events.
   bucket = local.state_bucket
 
   lifecycle {
