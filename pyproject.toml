@@ -1,0 +1,43 @@
+[project]
+name = "insurance-genai-pipeline"
+version = "0.1.0"
+description = "Health Claim Intake & Coverage Copilot (synthetic data only)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff>=0.17",
+  "mypy>=1.15",
+]
+diagrams = [
+  "diagrams>=0.24",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "SIM", "RUF"]
+ignore = ["S603", "S607"]  # subprocess with fixed argv is used deliberately in tests and the guard hook
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"**/tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests", ".claude/hooks/tests"]
+
+[[tool.mypy.overrides]]
+module = ["diagrams", "diagrams.*"]
+ignore_missing_imports = true  # third-party package ships no type stubs
