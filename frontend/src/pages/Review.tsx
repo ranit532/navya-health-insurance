@@ -95,7 +95,7 @@ export default function Review() {
           <CardHeader title="Queue" icon={<ClipboardCheck className="size-4" />} right={<Tabs value={status} onChange={(v) => { setStatus(v); setSel(null) }} items={[{ id: 'pending', label: 'Pending' }, { id: '', label: 'All' }]} />} />
           {loading && <Loading />}
           {error && <div className="p-4"><ErrorState message={error} /></div>}
-          {data?.length === 0 && <Empty title="Queue is empty" hint="Submit a claim in the Copilot or run the Normal claim scenario." />}
+          {data?.length === 0 && <Empty title="Queue is empty" hint="Submit a claim in the Claims assistant or run the Normal claim scenario." />}
           <ul className="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto">
             {data?.map((i) => (
               <li key={i.item_id}><button onClick={() => setSel(i.item_id)} className={`w-full px-5 py-3 text-left hover:bg-slate-50 ${sel === i.item_id ? 'bg-brand-50/60' : ''}`}>

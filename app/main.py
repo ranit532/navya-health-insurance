@@ -244,7 +244,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     svc = build_services(settings)
     docs_on = settings.run_mode == "MOCK" and settings.env != "prod"
     app = FastAPI(
-        title="Claim Copilot API",
+        title="Navya Health Insurance API",
         version="0.2.0",
         docs_url="/api/docs" if docs_on else None,
         redoc_url=None,

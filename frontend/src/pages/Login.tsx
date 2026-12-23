@@ -1,4 +1,5 @@
-import { KeyRound, ShieldCheck, UserRound, Users } from 'lucide-react'
+import { KeyRound, UserRound, Users } from 'lucide-react'
+import { LogoMark } from '../components/Logo'
 import { useState } from 'react'
 import { ErrorState, Loading } from '../components/ui'
 import { useAuth } from '../lib/authContext'
@@ -18,13 +19,13 @@ export default function Login() {
   }
   return (
     <div className="relative grid min-h-screen place-items-center overflow-hidden bg-slate-950 p-4">
-      <div className="pointer-events-none absolute -top-40 left-1/2 size-[700px] -translate-x-1/2 rounded-full bg-brand-600/30 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -left-20 size-[500px] rounded-full bg-violet-600/20 blur-3xl" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 size-[700px] -translate-x-1/2 rounded-full bg-teal-600/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-20 size-[500px] rounded-full bg-sky-700/20 blur-3xl" />
       <div className="relative w-full max-w-lg">
         <div className="mb-6 text-center">
-          <div className="mx-auto grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-500 text-white shadow-xl shadow-brand-600/40"><ShieldCheck className="size-6" /></div>
-          <h1 className="mt-4 text-2xl font-semibold text-white">Health Claim Copilot</h1>
-          <p className="mt-1 text-sm text-slate-400">Navya Health Insurance (fictional). Synthetic data only.</p>
+          <LogoMark className="mx-auto size-14 drop-shadow-[0_8px_24px_rgba(20,184,166,0.45)]" />
+          <h1 className="mt-4 text-2xl font-semibold text-white">Navya Health Insurance</h1>
+          <p className="mt-1 text-sm text-slate-400">Claims and coverage, with a human adjuster on every decision.</p>
         </div>
         <div className="rounded-3xl bg-white/[0.04] p-5 ring-1 ring-white/10 backdrop-blur">
           <div className="mb-3 flex items-center justify-between">
@@ -37,7 +38,7 @@ export default function Login() {
           <div className="grid gap-2">
             {data?.map((u) => (
               <button key={u.user_id} data-testid={`login-${u.user_id}`} disabled={busy !== null} onClick={() => void go(u.user_id)}
-                className="group flex items-center gap-3 rounded-2xl bg-white/[0.03] p-3 text-left ring-1 ring-white/10 transition hover:bg-white/[0.08] hover:ring-brand-400/50 disabled:opacity-60">
+                className="group flex items-center gap-3 rounded-2xl bg-white/[0.03] p-3 text-left ring-1 ring-white/10 transition hover:bg-white/[0.08] hover:ring-teal-400/50 disabled:opacity-60">
                 <span className={`grid size-9 place-items-center rounded-xl ${u.role === 'admin' ? 'bg-rose-500/15 text-rose-300' : u.role === 'adjuster' ? 'bg-sky-500/15 text-sky-300' : 'bg-emerald-500/15 text-emerald-300'}`}>{ICON[u.role]}</span>
                 <span className="flex-1"><span className="block text-sm font-medium text-slate-100">{u.label}</span><span className="block text-[11px] text-slate-400 uppercase">{u.role}{u.role !== 'claimant' ? ' · MFA' : ''}</span></span>
                 {busy === u.user_id && <span className="text-xs text-slate-400">signing in…</span>}

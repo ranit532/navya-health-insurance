@@ -99,7 +99,7 @@ export default function Copilot() {
 
   return (
     <div>
-      <PageHeader title="Copilot" subtitle="Ask about the policy wording in force on a date, or submit a claim for a draft triage note. Answers cite the clause." />
+      <PageHeader title="Claims assistant" subtitle="Ask about the policy wording in force on a date, or submit a claim for a draft triage note. Answers cite the clause." />
       <div className="grid gap-5 xl:grid-cols-[440px_1fr]">
         <Card className="h-fit min-w-0">
           <div className="space-y-4 p-5">
@@ -134,7 +134,7 @@ export default function Copilot() {
                   <div className="rounded-xl bg-slate-50 p-3 text-xs ring-1 ring-slate-200">
                     <div className="mb-1 font-medium text-slate-700">{docs.length} document(s) on file will be checked by the guardrail</div>
                     <div className="flex flex-wrap gap-1">{docs.map((d) => <span key={d.document_id} className="chip bg-white text-slate-600 ring-slate-200"><Paperclip className="size-3" />{d.doc_type}</span>)}</div>
-                    {docs.length === 0 && <span className="text-slate-500">No PDFs on file for this claim (only some synthetic claims have documents).</span>}
+                    {docs.length === 0 && <span className="text-slate-500">No documents on file for this claim yet.</span>}
                   </div>
                 )}
                 <div className="rounded-xl border border-dashed border-slate-300 p-3">

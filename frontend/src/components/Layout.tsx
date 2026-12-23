@@ -1,15 +1,16 @@
 import {
-  Activity, BarChart3, Boxes, ClipboardCheck, FlaskConical, LayoutDashboard, LogOut, Menu, MessageSquareText, Network, ShieldCheck, Table2, X,
+  Activity, BarChart3, ClipboardCheck, FlaskConical, LayoutDashboard, LogOut, Menu, MessageSquareText, Network, ShieldCheck, Table2, X,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { NavLink, Outlet } from 'react-router'
 import { useAuth } from '../lib/authContext'
+import { Wordmark } from './Logo'
 import type { Role } from '../lib/types'
 
 interface NavItem { to: string; label: string; icon: ReactNode; roles?: Role[] }
 const NAV: NavItem[] = [
   { to: '/', label: 'Overview', icon: <LayoutDashboard className="size-4" /> },
-  { to: '/copilot', label: 'Copilot', icon: <MessageSquareText className="size-4" /> },
+  { to: '/copilot', label: 'Claims assistant', icon: <MessageSquareText className="size-4" /> },
   { to: '/trace', label: 'Pipeline trace', icon: <Activity className="size-4" /> },
   { to: '/data', label: 'Data explorer', icon: <Table2 className="size-4" /> },
   { to: '/test-lab', label: 'Test lab', icon: <FlaskConical className="size-4" />, roles: ['adjuster', 'admin'] },
@@ -19,17 +20,7 @@ const NAV: NavItem[] = [
 ]
 
 function Brand() {
-  return (
-    <div className="flex items-center gap-2.5 px-2">
-      <div className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-500 text-white shadow-lg shadow-brand-500/30">
-        <ShieldCheck className="size-5" />
-      </div>
-      <div className="leading-tight">
-        <div className="text-sm font-semibold text-white">Claim Copilot</div>
-        <div className="text-[11px] text-slate-400">Navya Health · synthetic</div>
-      </div>
-    </div>
-  )
+  return <div className="px-1"><Wordmark sub="Claims & coverage" /></div>
 }
 
 export default function Layout({ banner }: { banner?: ReactNode }) {
@@ -50,7 +41,7 @@ export default function Layout({ banner }: { banner?: ReactNode }) {
     <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
       <div className="truncate text-sm font-medium text-white" data-testid="whoami">{me.name}</div>
       <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400">
-        <span className="rounded bg-brand-500/20 px-1.5 py-0.5 font-semibold text-brand-100 uppercase">{me.role}</span>
+        <span className="rounded bg-teal-500/20 px-1.5 py-0.5 font-semibold text-teal-100 uppercase">{me.role}</span>
         <span className="truncate">{me.tenant_id}</span>
         {me.mfa && <span className="text-emerald-400">MFA</span>}
       </div>
@@ -65,7 +56,7 @@ export default function Layout({ banner }: { banner?: ReactNode }) {
         <div><Brand />{nav}</div>
         <div className="space-y-3">
           {user}
-          <div className="flex items-center gap-1.5 px-1 text-[10px] text-slate-500"><Boxes className="size-3" /> Synthetic data. A human adjuster decides every claim.</div>
+          <div className="flex items-center gap-1.5 px-1 text-[10px] text-slate-500"><ShieldCheck className="size-3" /> A human adjuster decides every claim.</div>
         </div>
       </aside>
       <header className="sticky top-0 z-20 flex items-center justify-between bg-slate-950 px-4 py-3 lg:hidden">

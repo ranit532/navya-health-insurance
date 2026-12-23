@@ -1,14 +1,15 @@
-# Health Claim Intake & Coverage Copilot
+# Navya Health Insurance
 
-A GenAI pipeline on AWS for a **fictional** Indian health insurer, built with synthetic data only.
+Claims intake and coverage platform on AWS, with a GenAI pipeline at its core.
 
-> SYNTHETIC - NOT A REAL POLICY OR PERSON. Nothing in this repo is real customer data.
-
-The copilot takes a claim by chat, with documents. It extracts structured data, cites the policy clauses
-in force on the date of loss, flags missing documents and drafts a triage note for a human adjuster.
+A customer submits a claim by chat, with documents. The platform extracts structured data, cites the policy
+clauses in force on the date of loss, flags missing documents and drafts a triage note for an adjuster.
 **It never approves, denies or prices a claim. A human adjuster decides.**
 
 **Status:** Phases 0-2 run locally in MOCK mode (no AWS, $0). Nothing is deployed to AWS yet.
+
+**Data:** every record comes from the seeded generator in `data/generator` (seed 42). No real customer data
+is used or committed.
 
 ## Run it on your laptop (MOCK, no AWS cost)
 
@@ -16,7 +17,7 @@ Needs Python 3.12 with `uv`, Node 26, and optionally Docker.
 
 ```bash
 uv sync --all-groups
-make data                          # synthetic dataset (seed 42) into data/output
+make data                          # generated dataset (seed 42) into data/output
 cd frontend && npm ci && cd ..
 make dev                           # API on :8000 + React app on http://localhost:5173
 ```
@@ -33,7 +34,7 @@ refused when `ENV=prod`. In AWS the app will use Cognito.
 | Screen | What it shows |
 |---|---|
 | Overview | Mode, runs, tokens, estimated cost, tenant token budget, kill switch, models, cache |
-| Copilot | Ask a coverage question or submit a claim, DRY_RUN or LIVE; answers link to the cited clause |
+| Claims assistant | Ask a coverage question or submit a claim, DRY_RUN or LIVE; answers link to the cited clause |
 | Pipeline trace | Stages 0a-8b light up; click a stage for masked input/output, chunks, cache score, guardrail, retries, validation, online eval scores |
 | Data explorer | Customers, policies, claims, documents (PDF viewer), dated wordings |
 | Test lab | 10 one-click scenarios with expected against actual |
@@ -64,5 +65,5 @@ quality: that needs LIVE runs.
 - [Architecture decisions](docs/adr/README.md)
 - [Verification log](docs/verification.md) (resource types, model IDs, account blockers)
 - [Actions outside Terraform](docs/outside-terraform.md)
-- [Data dictionary](docs/data-dictionary.md) (synthetic dataset, ingestion ideas in plain language)
+- [Data dictionary](docs/data-dictionary.md) (dataset, ingestion ideas in plain language)
 - [Prompts](prompts/README.md)

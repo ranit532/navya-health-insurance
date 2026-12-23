@@ -19,8 +19,8 @@ import jwt
 
 Role = Literal["claimant", "adjuster", "admin"]
 ROLES: tuple[Role, ...] = ("claimant", "adjuster", "admin")
-LOCAL_ISSUER = "urn:insurance-genai:mock-login"
-LOCAL_AUDIENCE = "insurance-genai-api"
+LOCAL_ISSUER = "urn:navya-health:mock-login"
+LOCAL_AUDIENCE = "navya-health-api"
 TOKEN_TTL_S = 30 * 60
 
 

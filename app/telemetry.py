@@ -20,7 +20,7 @@ _memory = InMemorySpanExporter()
 _configured = False
 
 
-def setup(exporter: str, service: str = "claim-copilot-api") -> None:
+def setup(exporter: str, service: str = "navya-health-api") -> None:
     global _configured
     if _configured:
         return
@@ -38,7 +38,7 @@ def setup(exporter: str, service: str = "claim-copilot-api") -> None:
 
 
 def tracer() -> trace.Tracer:
-    return trace.get_tracer("claim-copilot")
+    return trace.get_tracer("navya-health")
 
 
 def spans_for_trace(trace_id_hex: str) -> list[dict[str, object]]:

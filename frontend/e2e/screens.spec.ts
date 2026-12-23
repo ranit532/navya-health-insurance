@@ -14,7 +14,7 @@ test('capture screens', async ({ page }) => {
   await page.getByRole('button', { name: 'Run all' }).click()
   await page.waitForTimeout(5000)
   await page.screenshot({ path: `${dir}/testlab.png`, fullPage: true })
-  await go('Copilot')
+  await go('Claims assistant')
   await page.getByTestId('mode-LIVE').click()
   await page.getByTestId('submit').click()
   await page.getByTestId('answer-text').waitFor()

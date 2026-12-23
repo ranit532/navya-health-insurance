@@ -38,7 +38,7 @@ test('token is not stored in web storage', async ({ page }) => {
 
 test('dry run shows the exact prompt and stops before the LLM', async ({ page }) => {
   await login(page, 'admin')
-  await go(page, 'Copilot')
+  await go(page, 'Claims assistant')
   await page.getByTestId('mode-DRY_RUN').click()
   await page.getByTestId('submit').click()
   await expect(page.getByTestId('dry-run-result')).toBeVisible()
@@ -48,7 +48,7 @@ test('dry run shows the exact prompt and stops before the LLM', async ({ page })
 
 test('trace view lights up stages and opens stage details', async ({ page }) => {
   await login(page, 'admin')
-  await go(page, 'Copilot')
+  await go(page, 'Claims assistant')
   await page.getByTestId('mode-LIVE').click()
   await page.getByTestId('submit').click()
   await expect(page.getByTestId('answer-text')).toContainText('[MOCK]')

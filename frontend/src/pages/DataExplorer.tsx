@@ -25,7 +25,7 @@ function PdfViewer({ id, onClose }: { id: string; onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
       <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={onClose} />
       <div className="card relative flex h-[88vh] w-full max-w-4xl flex-col overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5"><span className="font-mono text-sm">{id}.pdf · SYNTHETIC</span><button onClick={onClose} aria-label="Close"><X className="size-4" /></button></div>
+        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5"><span className="font-mono text-sm">{id}.pdf</span><button onClick={onClose} aria-label="Close"><X className="size-4" /></button></div>
         {err && <div className="p-4"><ErrorState message={err} /></div>}
         {!url && !err && <Loading label="Loading PDF" />}
         {url && <object data={url} type="application/pdf" className="flex-1" aria-label="PDF document"><div className="p-4 text-sm">Your browser cannot show PDFs inline. <a className="text-brand-600 underline" href={url} download={`${id}.pdf`}>Download</a></div></object>}
@@ -102,7 +102,7 @@ export default function DataExplorer() {
 
   return (
     <div>
-      <PageHeader title="Data explorer" subtitle="Synthetic customers, policies, claims, documents and dated policy wordings. Identifiers are masked; access is checked on the server for every record." />
+      <PageHeader title="Data explorer" subtitle="Customers, policies, claims, documents and dated policy wordings. Identifiers are masked; access is checked on the server for every record." />
       <Card>
         <div className="flex flex-wrap items-center gap-3 border-b border-slate-100 p-4">
           <Tabs value={tab} onChange={changeTab} items={[{ id: 'claims', label: 'Claims' }, { id: 'policies', label: 'Policies' }, { id: 'customers', label: 'Customers' }, { id: 'wordings', label: 'Wordings' }]} />

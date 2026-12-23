@@ -8,6 +8,8 @@ after each deployment.
 
 from __future__ import annotations
 
+import base64
+import re
 from collections.abc import Callable
 from pathlib import Path
 
@@ -47,6 +49,19 @@ def render(name: str, title: str, direction: str, body: Callable[[], None]) -> N
             node_attr=NODE,
         ):
             body()
+    inline_svg_icons(OUT / f"{name}.svg")
+
+
+def inline_svg_icons(svg: Path) -> None:
+    """Graphviz links icons by absolute local path, which breaks in a browser and leaks the
+    build machine's paths. Embed each icon as a data URI so the SVG stands alone."""
+
+    def embed(m: re.Match[str]) -> str:
+        data = base64.b64encode(Path(m.group(1)).read_bytes()).decode()
+        return f'xlink:href="data:image/png;base64,{data}"'
+
+    text = re.sub(r'xlink:href="(/[^"]+\.png)"', embed, svg.read_text())
+    svg.write_text(text)
 
 
 def deployment() -> None:

@@ -26,7 +26,7 @@ run "state_bucket_is_hardened" {
   command = plan
 
   assert {
-    condition     = aws_s3_bucket.state.bucket == "insurance-genai-tfstate-123456789012-ap-south-1"
+    condition     = aws_s3_bucket.state.bucket == "navya-health-tfstate-123456789012-ap-south-1"
     error_message = "state bucket name is wrong"
   }
   assert {
@@ -69,7 +69,7 @@ run "roles_are_scoped" {
   command = plan
 
   assert {
-    condition     = aws_iam_role.gha_plan.name == "insurance-genai-dev-gha-plan"
+    condition     = aws_iam_role.gha_plan.name == "navya-health-dev-gha-plan"
     error_message = "plan role name"
   }
   assert {

@@ -1,7 +1,7 @@
 [project]
-name = "insurance-genai-pipeline"
+name = "navya-health-insurance"
 version = "0.1.0"
-description = "Health Claim Intake & Coverage Copilot (synthetic data only)"
+description = "Navya Health Insurance: claims intake and coverage platform"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [

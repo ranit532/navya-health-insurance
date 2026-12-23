@@ -27,7 +27,7 @@ export default function Overview() {
   }
   return (
     <div className="space-y-6">
-      <PageHeader title={`Welcome, ${me?.name.split(' (')[0] ?? ''}`} subtitle="Claim intake and coverage copilot. It drafts and cites. A human adjuster decides every claim."
+      <PageHeader title={`Welcome, ${me?.name.split(' (')[0] ?? ''}`} subtitle="Claims intake and coverage. The assistant drafts and cites the policy wording. A human adjuster decides every claim."
         right={s && <div className="flex items-center gap-2"><ModeBadge mode={s.backend === 'MOCK' ? 'MOCK_BACKEND' : 'AWS'} size="lg" /><span className="chip bg-emerald-50 text-emerald-700 ring-emerald-200"><span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />running</span></div>} />
       {status.loading && <Loading />}
       {status.error && <ErrorState message={status.error} onRetry={status.reload} />}
@@ -76,7 +76,7 @@ export default function Overview() {
         <Card>
           <CardHeader title="Recent runs" right={<Link to="/trace" className="text-xs font-medium text-brand-600 hover:underline">All traces</Link>} icon={<Activity className="size-4" />} />
           {runs.loading && <Loading />}
-          {runs.data?.length === 0 && <Empty title="No runs yet" hint="Try the Copilot or a Test lab scenario." />}
+          {runs.data?.length === 0 && <Empty title="No runs yet" hint="Try the Claims assistant or a Test lab scenario." />}
           <ul className="divide-y divide-slate-100">
             {runs.data?.map((r) => (
               <li key={r.run_id}><Link to={`/trace/${r.run_id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-slate-50">

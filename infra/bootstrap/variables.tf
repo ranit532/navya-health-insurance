@@ -1,7 +1,7 @@
 variable "project" {
   description = "Project name, used as a prefix for every resource."
   type        = string
-  default     = "insurance-genai"
+  default     = "navya-health"
 
   validation {
     condition     = can(regex("^[a-z][a-z0-9-]{2,24}$", var.project))
@@ -44,7 +44,7 @@ variable "github_owner" {
 variable "github_repo" {
   description = "GitHub repository name."
   type        = string
-  default     = "insurance-genai-pipeline"
+  default     = "navya-health-insurance"
 }
 
 variable "deploy_environment" {

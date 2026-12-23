@@ -1,4 +1,4 @@
-# CLAUDE.md: Health Claim Intake & Coverage Copilot
+# CLAUDE.md: Navya Health Insurance (repo `navya-health-insurance`)
 
 ## Purpose
 A GenAI pipeline on AWS for a **fictional** Indian health insurer, with **synthetic data only**.

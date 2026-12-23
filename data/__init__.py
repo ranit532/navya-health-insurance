@@ -1,1 +1,1 @@
-"""Synthetic data for the Health Claim Copilot. SYNTHETIC - NOT A REAL POLICY OR PERSON."""
+"""Seeded dataset generator for Navya Health Insurance. SYNTHETIC - NOT A REAL POLICY OR PERSON."""

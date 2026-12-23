@@ -22,7 +22,6 @@ function ClauseModal({ id, onClose }: { id: string; onClose: () => void }) {
               <span className="chip bg-slate-50 text-slate-600 ring-slate-200">in force {data.effective_from} → {data.effective_to === '9999-12-31' ? 'open' : data.effective_to}</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed whitespace-pre-wrap text-slate-700">{data.text}</p>
-            <p className="mt-4 text-[11px] text-slate-400">SYNTHETIC - NOT A REAL POLICY. Fictional insurer wording.</p>
           </div>
         )}
       </div>

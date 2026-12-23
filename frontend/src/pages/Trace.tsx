@@ -106,7 +106,7 @@ export default function Trace() {
           <CardHeader title="Recent runs" icon={<Activity className="size-4" />} />
           {loading && <Loading />}
           {error && <div className="p-4"><ErrorState message={error} /></div>}
-          {runs && runs.length === 0 && <Empty title="No runs yet" hint="Ask a question in the Copilot or run a Test lab scenario." />}
+          {runs && runs.length === 0 && <Empty title="No runs yet" hint="Ask a question in the Claims assistant or run a Test lab scenario." />}
           <ul className="flex gap-2 overflow-x-auto p-2 2xl:max-h-[70vh] 2xl:flex-col 2xl:overflow-y-auto">
             {runs?.map((r) => (
               <li key={r.run_id} className="min-w-56 2xl:min-w-0">
@@ -121,8 +121,8 @@ export default function Trace() {
         </Card>
         <div className="min-w-0">
           {runId ? <RunView key={runId} runId={runId} /> : (
-            <Card><Empty icon={<Activity className="size-6" />} title="Pick a run" hint="Choose a recent run, or start one from the Copilot or the Test lab." />
-              <div className="flex justify-center gap-2 pb-8"><Link className="btn-primary" to="/copilot">Open Copilot</Link><Link className="btn-ghost" to="/test-lab">Test lab</Link></div>
+            <Card><Empty icon={<Activity className="size-6" />} title="Pick a run" hint="Choose a recent run, or start one from the Claims assistant or the Test lab." />
+              <div className="flex justify-center gap-2 pb-8"><Link className="btn-primary" to="/copilot">Open Claims assistant</Link><Link className="btn-ghost" to="/test-lab">Test lab</Link></div>
             </Card>
           )}
         </div>

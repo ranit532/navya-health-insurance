@@ -34,7 +34,7 @@ def main() -> None:
     for e in run["events"]:  # span trees are large and add nothing offline
         e["details"].pop("span_tree", None)
     sample = {
-        "note": "SYNTHETIC - NOT A REAL POLICY OR PERSON. Masked sample for the stopped state.",
+        "note": "Masked sample, bundled for when the system is stopped.",
         "customers": c.get("/api/customers?limit=12", headers=h).json()["items"],
         "policies": c.get("/api/policies?limit=12", headers=h).json()["items"],
         "claims": c.get("/api/claims?limit=12", headers=h).json()["items"],

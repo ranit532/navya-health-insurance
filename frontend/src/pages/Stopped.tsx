@@ -1,4 +1,5 @@
-import { PowerOff, RefreshCw, ShieldCheck, Terminal } from 'lucide-react'
+import { PowerOff, RefreshCw, Terminal } from 'lucide-react'
+import { Wordmark } from '../components/Logo'
 import { useEffect, useState } from 'react'
 import PipelineDiagram from '../components/PipelineDiagram'
 import StageDetail from '../components/StageDetail'
@@ -41,10 +42,7 @@ export default function Stopped({ onRetry }: { onRetry: () => void }) {
     <div className="min-h-screen bg-slate-50">
       <div className="bg-slate-950 text-white">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-8">
-          <div className="flex items-center gap-3">
-            <div className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-500"><ShieldCheck className="size-5" /></div>
-            <div><div className="font-semibold">Health Claim Copilot</div><div className="text-xs text-slate-400">Navya Health (fictional) · synthetic data</div></div>
-          </div>
+          <Wordmark sub="Claims & coverage" />
           <button className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20" onClick={onRetry}><RefreshCw className="size-4" />Check again</button>
         </div>
       </div>
