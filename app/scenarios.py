@@ -292,7 +292,7 @@ def check(
         add("fallback used", True, d.get("fallback_used"))
     if scenario_id == "invalid_output":
         d = (s8 or {}).get("details", {})
-        add("first validation failed", False, d.get("first_attempt", {}).get("ok"))
+        add("first attempt valid", False, d.get("first_attempt", {}).get("ok"))
         add("repair attempted", True, d.get("repair_attempted"))
         add("final output valid", True, (d.get("repair") or {}).get("ok"))
         add("status", "completed", run.status)
