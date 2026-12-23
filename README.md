@@ -17,3 +17,4 @@ Status: Phase 0 (foundations) in progress. More setup and run instructions will 
 - [Architecture decisions](docs/adr/README.md)
 - [Verification log](docs/verification.md) (resource types, model IDs, account blockers)
 - [Actions outside Terraform](docs/outside-terraform.md)
+- [Data dictionary](docs/data-dictionary.md) (synthetic dataset, ingestion ideas in plain language)
