@@ -57,7 +57,7 @@ Planned for later phases, also present in the 6.75.0 schema on 2026-12-23 (re-ch
 
 ## Account blockers found on 2026-12-23 (read-only probes)
 
-Profile `ranit-sandbox` (IAM user, not root). The account belongs to an AWS Organization whose service
+The chosen local profile (an IAM user, not root). The account belongs to an AWS Organization whose service
 control policy denies most regional services outside **ap-southeast-2**:
 
 | Service | ap-south-1 | us-east-1 | ap-southeast-2 |
