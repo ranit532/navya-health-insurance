@@ -5,7 +5,7 @@ STACKS := $(wildcard infra/bootstrap infra/persistent infra/runtime)
 TFLINT_IMAGE := ghcr.io/terraform-linters/tflint@sha256:65b9944a9274c4989492c1d79998c2801664bf8a55fddb4bd3a9e6d73a006ddc
 SHELL_SCRIPTS := $(shell find scripts .githooks tests -type f \( -name '*.sh' -o -path '.githooks/*' \) 2>/dev/null)
 
-.PHONY: help hooks data api web mock evals evals-smoke promptfoo test lint py-lint sh-lint tf-fmt tf-validate tf-test tflint checkov trivy gitleaks gitleaks-history diagrams
+.PHONY: help hooks data api web mock dev web-test web-sample evals evals-smoke promptfoo test lint py-lint sh-lint tf-fmt tf-validate tf-test tflint checkov trivy gitleaks gitleaks-history diagrams
 
 help: ## list targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -22,8 +22,20 @@ api: ## run the API locally in MOCK mode on :8000 (no AWS)
 web: ## run the React dev server on :5173
 	cd frontend && npm run dev
 
-mock: ## run everything locally with Docker Compose (MOCK, no AWS cost)
+mock: ## run everything locally with Docker Compose (MOCK, no AWS cost): web :8080, API :8000
 	docker compose up --build
+
+dev: ## run API (:8000) and web dev server (:5173) without Docker (MOCK, no AWS)
+	@trap 'kill 0' INT TERM EXIT; \
+	RUN_MODE=MOCK uv run uvicorn app.main:app --port 8000 & \
+	(cd frontend && npm run dev) & \
+	wait
+
+web-test: ## frontend lint, typecheck, unit tests, build and Playwright e2e
+	cd frontend && npm run lint && npm run typecheck && npm test && npm run build && npx playwright test
+
+web-sample: ## rebuild the masked sample bundled for the stopped state
+	uv run python frontend/scripts/make_sample.py
 
 evals-smoke: ## small eval set with the target gate (used in CI)
 	uv run python -m evals.run_evals --smoke --gate

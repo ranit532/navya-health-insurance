@@ -80,6 +80,7 @@ def get_settings() -> Settings:
         env=os.getenv("ENV", "dev"),  # type: ignore[arg-type]
         region=os.getenv("AWS_REGION", "ap-south-1"),
         data_dir=Path(os.getenv("DATA_DIR", str(ROOT / "data" / "output"))),
+        evals_dir=Path(os.getenv("EVALS_DIR", str(ROOT / "evals" / "results"))),
         cors_origins=_list("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"),
         tenant_daily_token_budget=int(os.getenv("TENANT_DAILY_TOKEN_BUDGET", "400000")),
         kill_switch=_bool("KILL_SWITCH"),
