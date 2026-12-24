@@ -11,6 +11,20 @@ clauses in force on the date of loss, flags missing documents and drafts a triag
 **Data:** every record comes from the seeded generator in `data/generator` (seed 42). No real customer data
 is used or committed.
 
+## Architecture
+
+![Navya Health Insurance architecture on AWS](docs/diagrams/00-architecture.png)
+
+The platform runs in `ap-south-1` and uses only India (`in.*`) Amazon Bedrock inference profiles.
+Resources with a solid border belong to the **persistent** stack and stay up at near-zero idle cost. Resources
+marked *runtime* (ECS on Fargate, ElastiCache Serverless, VPC endpoints) are created by `scripts/start.sh`
+and destroyed by `scripts/stop.sh`, and an EventBridge Scheduler plus CodeBuild job destroys them automatically
+at session expiry and every night at 23:00 IST. Every call from the pipeline to AWS services stays inside the VPC.
+
+This is the target design; it is checked against `terraform state list` after each deployment. More views
+(deployment, request flow, ingestion, start/stop lifecycle, CI/CD) are in [docs/diagrams](docs/diagrams/).
+Regenerate them all with `make diagrams`.
+
 ## Run it on your laptop (MOCK, no AWS cost)
 
 Needs Python 3.12 with `uv`, Node 26, and optionally Docker.

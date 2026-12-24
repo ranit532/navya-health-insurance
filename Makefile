@@ -88,4 +88,5 @@ gitleaks-history: ## gitleaks on the full git history (end of each phase)
 	gitleaks git . --redact --no-banner
 
 diagrams: ## regenerate docs/diagrams/*.png and *.svg
-	cd docs/diagrams && uv run --group diagrams python build.py
+	cd docs/diagrams && uv run --group diagrams python build.py && uv run --group diagrams python architecture.py
+	node docs/diagrams/svg2png.mjs

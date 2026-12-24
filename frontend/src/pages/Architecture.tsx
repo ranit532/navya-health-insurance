@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Card, CardHeader, PageHeader } from '../components/ui'
 
 const DIAGRAMS = [
+  { file: '00-architecture', title: 'Reference architecture', text: 'Every AWS service in one view: security and operations on top, the request path from the edge through AI safety, cache and retrieval, the Bedrock models, review records and observability, plus the ingestion and auto-stop lanes and the stage order.' },
   { file: '01-aws-deployment', title: 'AWS deployment', text: 'Region, VPC, subnets and every service. Persistent resources (kept when stopped) and runtime resources (created by start.sh, destroyed by stop.sh) use different colours.' },
   { file: '02-request-flow', title: 'Request flow (stages 0a to 8b)', text: 'A request starts a run and returns a run_id. Each numbered stage writes an event the UI polls. The model only drafts; a human adjuster decides.' },
   { file: '03-document-ingestion', title: 'Document ingestion', text: 'S3 upload, EventBridge, Step Functions: validate, scan for personal data, register the version, sync the knowledge base, clear affected cache entries. Failures go to a dead-letter queue.' },
