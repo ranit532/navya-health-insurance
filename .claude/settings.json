@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(uv run pytest:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(uv run mypy:*)",
+      "Bash(uv sync:*)",
+      "Bash(ruff:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(make test:*)",
+      "Bash(make lint:*)",
+      "Bash(make diagrams:*)",
+      "Bash(bash tests/repo/test_gitignore.sh)",
+      "Bash(shellcheck:*)",
+      "Bash(gitleaks:*)",
+      "Bash(checkov:*)",
+      "Bash(trivy config:*)",
+      "Bash(trivy fs:*)",
+      "Bash(terraform fmt:*)",
+      "Bash(terraform validate:*)",
+      "Bash(terraform test:*)",
+      "Bash(terraform -chdir=infra/bootstrap validate:*)",
+      "Bash(terraform -chdir=infra/persistent validate:*)",
+      "Bash(terraform -chdir=infra/runtime validate:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git switch feat/:*)",
+      "Bash(git switch -c feat/:*)",
+      "Bash(git push -u origin feat/:*)",
+      "Bash(git push origin feat/:*)"
+    ],
+    "ask": [
+      "Bash(terraform plan:*)",
+      "Bash(terraform apply:*)",
+      "Bash(terraform init:*)",
+      "Bash(terraform -chdir=*)",
+      "Bash(aws:*)",
+      "Bash(gh repo create:*)",
+      "Bash(./scripts/start.sh:*)",
+      "Bash(scripts/start.sh:*)",
+      "Bash(bash scripts/start.sh:*)",
+      "Bash(./scripts/stop.sh:*)",
+      "Bash(scripts/stop.sh:*)",
+      "Bash(bash scripts/stop.sh:*)",
+      "Bash(./scripts/extend.sh:*)",
+      "Bash(./scripts/deploy-app.sh:*)",
+      "Bash(./scripts/seed-data.sh:*)",
+      "Bash(./scripts/create-demo-users.sh:*)"
+    ],
+    "deny": [
+      "Read(~/.aws/credentials)",
+      "Read(~/.aws/**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/*.tfstate)",
+      "Read(**/*.tfstate.*)",
+      "Edit(**/*.tfstate)",
+      "Bash(cat ~/.aws/credentials:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push origin main:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(terraform destroy:*)",
+      "Bash(./scripts/teardown-all.sh:*)",
+      "Bash(scripts/teardown-all.sh:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

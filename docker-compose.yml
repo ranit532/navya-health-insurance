@@ -1,0 +1,25 @@
+# One-command local run in MOCK mode: no AWS calls, no AWS cost.
+#   make mock   ->  web http://localhost:8080, API http://localhost:8000
+services:
+  api:
+    build: { context: ., dockerfile: Dockerfile }
+    environment:
+      RUN_MODE: MOCK
+      ENV: dev
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+    ports: ["127.0.0.1:8000:8000"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    volumes: ["evals-results:/app/evals/results"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["127.0.0.1:8080:8080"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: { api: { condition: service_healthy } }
+volumes:
+  evals-results: {}

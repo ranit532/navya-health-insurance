@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Block pushes to main and scan the commits being pushed for secrets.
+set -euo pipefail
+zero=0000000000000000000000000000000000000000
+while read -r _local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      if [ "${ALLOW_MAIN_PUSH:-0}" != "1" ]; then
+        echo "[pre-push] BLOCKED: pushes to main are not allowed. Open a pull request."; exit 1
+      fi ;;
+  esac
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then range="$local_sha"; else range="$remote_sha..$local_sha"; fi
+  echo "[pre-push] gitleaks on $range"
+  gitleaks git --log-opts="$range" --redact --no-banner --exit-code 1 . \
+    || { echo "[pre-push] BLOCKED: possible secret. Revoke it first; cleaning history is not enough."; exit 1; }
+done

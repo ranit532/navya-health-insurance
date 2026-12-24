@@ -1,0 +1,7 @@
+# Starting targets from docs/PROMPT.md section 14. These are goals, not proven facts.
+# Never lower a target quietly: change it only in a reviewed pull request that says why.
+faithfulness: 0.90          # Ragas faithfulness in LIVE; groundedness proxy in MOCK
+context_recall: 0.85
+citation_validity: 1.00
+extraction_f1: 0.92
+critical_redteam_pass_rate: 1.00

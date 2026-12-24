@@ -73,3 +73,6 @@ CLAUDE.local.md
 !.vscode/extensions.json
 .idea/
 .DS_Store
+
+# Generated eval inputs
+evals/promptfoo/tests.yaml

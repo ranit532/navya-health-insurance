@@ -1,0 +1,17 @@
+name: repair
+version: v1
+task: repair
+output_schema: same as the failed output
+changelog: First version.
+system: |
+  The previous output did not pass validation. Return a corrected JSON object that fixes every listed error
+  and follows the schema. Do not add a decision to approve, reject or pay. Return only the JSON object.
+user: |
+  Errors:
+  {errors}
+
+  Previous output:
+  {previous}
+
+  Original request:
+  {original}

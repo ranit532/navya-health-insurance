@@ -1,0 +1,63 @@
+[project]
+name = "navya-health-insurance"
+version = "0.1.0"
+description = "Navya Health Insurance: claims intake and coverage platform"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "boto3>=1.45.7",
+    "faker>=40.83.0",
+    "fastapi>=0.168.4",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.2",
+    "opentelemetry-sdk>=1.46.2",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pyjwt[crypto]>=2.15.1",
+    "pypdf>=7.4.2",
+    "python-multipart>=0.0.37",
+    "pyyaml>=6.0.5",
+    "reportlab>=5.2.0",
+    "uvicorn>=0.58.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff>=0.17",
+  "mypy>=1.15",
+  "httpx>=0.29.0",
+  "types-pyyaml>=6.0.12.20261223",
+]
+diagrams = [
+  "diagrams>=0.24",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "SIM", "RUF"]
+ignore = ["S603", "S607"]  # subprocess with fixed argv is used deliberately in tests and the guard hook
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"**/tests/**" = ["S101"]
+"app/pipeline/gateway.py" = ["S311"]  # retry jitter, not cryptography
+"evals/**" = ["S311"]  # seeded sampling of eval cases
+"data/generator/**" = ["S311"]  # seeded, non-cryptographic randomness is the point of a reproducible generator
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests", ".claude/hooks/tests"]
+pythonpath = ["."]
+
+[[tool.mypy.overrides]]
+module = ["diagrams", "diagrams.*", "reportlab", "reportlab.*", "boto3", "boto3.*", "botocore", "botocore.*"]
+ignore_missing_imports = true  # third-party packages ship no type stubs
